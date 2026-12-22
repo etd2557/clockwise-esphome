@@ -18,6 +18,7 @@ void CWDateTime::set_rtc(esphome::time::RealTimeClock *rtc) {
 }
 
 void CWDateTime::begin() {
+  use24hFormat_ = false;
   ESP_LOGI(TAG, "CWDateTime initialized. Waiting for RTC to be assigned via YAML.");
 }
 
