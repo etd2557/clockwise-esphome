@@ -200,9 +200,14 @@ void Clockface::chooseRandomEnemy() {
 }
 
 void Clockface::updateTime() {
-  ESP_LOGD(TAG, "updateTime() called - Hour: %d, Minute: %02d", _dateTime->getHour(), _dateTime->getMinute());
+  int hour12 = _dateTime->getHour() % 12;
+  if (hour12 == 0) {
+    hour12 = 12;
+  }
+
+  ESP_LOGD(TAG, "updateTime() called - Hour: %d, Minute: %02d", hour12, _dateTime->getMinute());
   _floor = _isNightMode ? nightGround : ground;
-  hourBlock->setText(String(_dateTime->getHour()));
+  hourBlock->setText(String(hour12));
   minuteBlock->setText(String(_dateTime->getMinute(FORMAT_TWO_DIGITS)));
 }
 
