@@ -132,6 +132,24 @@ void ClockwiseHUB75::set_special_dates(const std::string &value) {
   parse_special_dates_(value);
   ESP_LOGI(TAG, "Special dates updated, %u valid entries", static_cast<unsigned int>(special_date_count_));
 }
+void ClockwiseHUB75::set_paused(bool paused) {
+  if (paused_ == paused) {
+    return;
+  }
+  paused_ = paused;
+  ESP_LOGI(TAG, "Clockface paused state set to %s", YESNO(paused));
+
+  if (paused_) {
+    if (hub75_display_ != nullptr) {
+      hub75_display_->fill(Color(0, 0, 0));
+    }
+  } else {
+    // Force full redraw when resuming so Mario/Pacman repaints the whole screen
+    if (clockface_ != nullptr && gfx_wrapper_ != nullptr) {
+      switch_clockface(clockface_type_, true);
+    }
+  }
+}
 
 void ClockwiseHUB75::setup() {
   ESP_LOGCONFIG(TAG, "Setting up Clockwise HUB75 Integration...");
