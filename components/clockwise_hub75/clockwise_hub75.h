@@ -77,7 +77,7 @@ class ClockwiseHUB75 : public PollingComponent {
   const SpecialDateEntry *get_special_date_entries() const { return special_dates_; }
   bool is_today_special_date() const;
   std::string get_today_special_name() const;
-
+  void set_paused(bool paused);
  protected:
   esphome::hub75::HUB75Display *hub75_display_{nullptr};
   time::RealTimeClock *time_{nullptr};
@@ -102,6 +102,7 @@ class ClockwiseHUB75 : public PollingComponent {
   void update_display_();
   void parse_special_dates_(const std::string &value);
   bool get_today_special_name_(std::string &name_out) const;
+  bool paused_{false}; 
 };
 
 }  // namespace clockwise_hub75
