@@ -262,7 +262,7 @@ void ClockwiseHUB75::switch_clockface(ClockfaceType type, bool force) {
 }
 
 void ClockwiseHUB75::update_display_() {
-  if (!power_state_ || clockface_ == nullptr) {
+  if (!power_state_ || paused_ || clockface_ == nullptr) {
     return;
   }
   // Call IClockface update
